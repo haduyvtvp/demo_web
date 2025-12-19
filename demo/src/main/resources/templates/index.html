@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Todo App</title>
+    <meta charset="UTF-8">
+    <style>
+        body { font-family: Arial; margin: 20px; }
+        ul { list-style: none; }
+        li { padding: 10px; border: 1px solid #ddd; margin: 5px 0; }
+        .completed { text-decoration: line-through; }
+    </style>
+</head>
+<body>
+    <h1>Danh sách việc cần làm</h1>
+    
+    <form action="/add" method="post" style="margin-bottom: 20px;">
+        <input type="text" name="task" placeholder="Nhập việc cần làm..." required style="padding: 5px; width: 200px;">
+        <button type="submit">Thêm</button>
+    </form>
+    
+    <ul>
+        <li th:each="todo : ${todos}">
+            <span th:class="${todo.completed} ? 'completed'" th:text="${todo.task}"></span>
+            <a th:href="@{/delete/{id}(id=${todo.id})}" style="float: right; color: red;">Xóa</a>
+        </li>
+    </ul>
+</body>
+</html>
